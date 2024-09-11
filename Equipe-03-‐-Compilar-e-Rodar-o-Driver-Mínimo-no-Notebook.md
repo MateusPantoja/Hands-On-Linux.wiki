@@ -126,3 +126,12 @@ Após isso, encontramos a seguinte linha para o dispositivo SmartLamp:
 Bus 001 Device 005: ID 1234:5678
 Esses valores são usados no código probe.c.
 
+## Alunos Responsáveis e Contribuições
+
+- **Nelson Enrique Villarreal Gonzalez**  
+  Contribuição: Testou as implementações feitas por Wanderson, deu suporte para que a entrega fosse subida ao repositório, e fez o relatório da atividade.
+
+- **Wanderson Lima Ferreira**  
+  Contribuição: Fez as modificações no arquivo `probe.c` para inclusão dos IDs do dispositivo e configuração correta do driver. Também foi responsável pela edição do `Makefile` e auxiliou na compilação e carga do driver no kernel.
+
+
