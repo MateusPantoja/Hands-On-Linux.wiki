@@ -211,6 +211,16 @@ Por fim, a última etapa da atividade foi gravar o firmware desenvolvido no prot
 
 # 3.1 Teste do comando SET_LED
 
+A figura abaixo exemplifica o comportamento esperado do firmware ao receber o comando SET_LED 50. Nela, pode ser visto que o led muda a intensidade de acordo com o comando recebido. O firmware responde RES SET_LED 1, pois se trata de um comando válido.
+
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/2ab53416-2ac3-40e3-9775-20f5d8448ec0" alt="SET_LED_50." align="center" width=500 /> 
+</td></tr></table>
+
+
+
+A figura abaixo exemplifica o comportamento esperado do firmware ao receber o comando SET_LED 500. Nela, pode ser visto que o led não muda de intensidade de acordo com o comando recebido, pois a faixa de não está entre 0-100. O firmware responde RES SET_LED -1, pois se trata de um comando inválido.
+
 <table align="center"><tr><td align="center" width="9999">
 <img src="https://github.com/user-attachments/assets/30c1ae55-92d7-4553-aa3e-4f0b03e3c1c8" alt="SET_LED_500." align="center" width=500 />
 <br><br>
@@ -218,14 +228,29 @@ Por fim, a última etapa da atividade foi gravar o firmware desenvolvido no prot
 </td></tr></table>
 
 # 3.2 Teste do comando GET_LED
+
+A figura abaixo exemplifica o comportamento esperado do firmware ao receber o comando GET_LED. Nela, pode ser visto que o firmware responde ao comando com o último valor de luminosidade configurado (RES GET_LED Y).
+
 <table align="center"><tr><td align="center" width="9999">
 <img src="https://github.com/user-attachments/assets/c4c6e223-6298-4d5c-ab6f-f09b9a1d4cc5" alt="GET_LED." align="center" width=500 /> 
 </td></tr></table>
 
 # 3.3 Teste do comando GET_LDR
 
+A figura abaixo exemplifica o comportamento esperado do firmware ao receber o comando GET_LDR. Nela, pode ser visto que o firmware responde ao comando com o último valor de lido pelo sensor LDR (RES GET_LDR Z).
+
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/54f22df0-e038-4037-8a6c-9adf5e0c25c1" alt=GET_LDR align="center" width=500/>
+<br><br>
+</td></tr></table>
+
+Por fim, decidimos mostrar um exemplo do funcionamento da função de calibração do valor máximo da escala do LDR. A figura a seguir mostrar a função `calibrate_ldrMax()` em execução e um celular apontado para o sensor LDR com o objetivo de obter o valor máximo do sensor para o ambiente em questão.
+
 <table align="center"><tr><td align="center" width="9999">
 <img src="https://github.com/user-attachments/assets/c2baac69-5ce4-4719-8b00-34055359f473" alt=GET_LDR align="center" width=500/>
 <br><br>
 </td></tr></table>
+
+
+
 
