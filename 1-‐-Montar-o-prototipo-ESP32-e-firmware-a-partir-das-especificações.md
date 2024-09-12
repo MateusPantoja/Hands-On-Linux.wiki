@@ -61,7 +61,7 @@ int ldrMax = 4045;
 
 Em seguida, a função padrão `setup()` do Arduino foi modificada para atender aos requisitos do enunciado, conforme o código abaixo.
 
-```
+```C
 // Função setup de configuração
 void setup() {
     Serial.begin(115200);
@@ -83,10 +83,121 @@ Foram adicionados os comandos `analogWrite(ledPin, 10)`, responsável por inicia
 
 ## 2.2 Programação de Loop principal
 
+Após a configuração inicial, a função padrão `loop()` do Arduino foi populada com o código para leitura dos comandos seriais e com a chamada da função `processCommand()`, responsável por disparar ações de acordo com os comandos recebidos.
+
+```C
+// Função loop será executada infinitamente pelo ESP32
+void loop() {
+    // Fica a espera de comandos seriais 
+    while (Serial.available() == 0)
+    {     
+      // Lê o comando serial
+      String command = Serial.readString();  
+      processCommand(command);
+    }   
+}
+```
+
+A função de loop() será executada indefinidamente pelo ESP32, logo estará sempre a espera de comandos seriais.
+
 ## 2.3 Programação de função `processCommand()`
-## 2.4 Programação de função `ledUpdate()`
-## 2.5 Programação de função `ldrGetValue()`
-## 2.6 Programação de função `calibrate_ldrMax()`
+
+Após a programação do loop principal, foi realizada a programação da função `processCommand`. Ela é responsável por receber um comando serial e verificar se o mesmo é igual (ou não) aos comandos do enunciado, ou seja, `SET_LED`, `GET_LED`, `GET_LDR`. Caso os comandos sejam válidos, as funções `ledUpdate`, `ldrGetValue()`, `ldrGetValue()`, são disparadas e é realizado um envio de resposta de acordo com o comando recebido, respectivamente. Do contrário, a resposta enviada pela placa ESP32 será `ERR Unknown command`.
+
+```C
+// Função responsável por processar comandos
+void processCommand(String command) 
+{
+    // Remove qualquer eventual caracter \r\n no final do comando serial
+    String driver_command = command;
+    driver_command.trim();  
+    
+    // ---- Condições que comparam comandos pré-estabelecidos e executam ações correspondentes
+    // Checa se o comando SET_LED foi recebido na serial
+    if (driver_command.indexOf("SET_LED") == 0) 
+    {
+      int index = driver_command.indexOf("SET_LED");
+      ledValue = driver_command.substring(index + 8).toInt();
+      if (ledValue >= 0 && ledValue <= 100)
+      {
+        ledUpdate(ledValue);
+        Serial.printf("RES SET_LED %d\r\n", ledValue);  
+      }
+      else
+      {
+        Serial.printf("RES SET_LED %d\r\n", -1);  
+      }
+    }
+    // Checa se o comando GET_LED foi recebido na serial
+    else if (driver_command == "GET_LED") 
+    {
+      Serial.printf("RES GET_LED %d\r\n", ledValue);  
+    }
+    // Checa se o comando GET_LDR foi recebido na serial
+    else if (driver_command == "GET_LDR")
+    {
+      ldrValue = ldrGetValue();
+      Serial.printf("RES GET_LDR  %d\r\n", ldrValue);  
+    }
+    // Checa se o comando qualquer outro comando diferente dos pre-estabelecidos foi recebido na serial
+    else
+    {
+      Serial.println("ERR Unknown command");
+    }   
+}
+```
+
+## 2.4 Programação de função `ledUpdate()` `ldrGetValue()`
+
+Na sequência da programação da função `processCommand()`, foram programadas as funções `ledUpdate()` e `ldrGetValue()`. A função `ledUpdate()` é responsável por atualizar o valor do LED por meio do inteiro 'X' recebido pelo comando `SET_LED X`. Para isto, primeiramente deve-se fazer uma normalização dos valores de 0-100 para 0-255, conforme descrito no enunciado da atividade. Esta normalização foi realizada utilizando a função built-in `map()` do Arduino. Em seguida, o valor normalizado foi escrito no pino que o led está conectado, modificando sua intensidade. O código abaixo apresenta a função `ledUpdate()`.
+
+```C
+// Função para atualizar o valor do LED
+void ledUpdate(int ledValue) {
+    // Normalizeação do valor do LED antes de envio para a porta correspondente
+    int ledValueNormalized = map(ledValue, 0, 100, 0, 255);
+
+    // Envio de valor normazliado para a porta correspondente
+    analogWrite(ledPin, ledValueNormalized);
+}
+```
+
+A função `ldrGetValue()` é responsável por ler o valor do sensor LDR, normalizar o valor lido, e retorná-lo. A leitura do valor do sensor LDR foi feita utiliando a função `analogRead(ldrPin)`. Em seguida, foi realizada a normalização do valor lido para a escala de 0-ldrMax para 0-255, conforme descrito no enunciado da atividade. Esta normalização também foi realizada utilizando a função built-in `map()` do Arduino. Por fim, o valor normalizado foi passado como retorno da função. O código abaixo apresenta a função `ldrGetValue()`.
+
+```
+// Função para ler o valor do LDR
+int ldrGetValue() {
+    // Leitura do sensor LDR
+    int value = analogRead(ldrPin); 
+    //Serial.printf("LDR sensor value: %d\n", value);
+
+    // Normalização do valor do sensor LDR para a faixa de 0 a 100
+    int ldrNormalizedValue = map(value, 0, ldrMax, 0, 100);
+    return ldrNormalizedValue;
+}
+```
+
+## 2.5 Programação de função `calibrate_ldrMax()`
+
+Para conseguir achar um valor máximo para leitura do LDR, a função `calibrate_ldrMax()` foi criada. ElA é chamada no setup da função e, assim que o firmware é gravado na ESP32, permite ao usuário, por meio de um loop infinito, encontrar o valor máximo de luminosidade de acordo com o ambiente em que o protótipo se encontra. O valor máximo pode ser encontrado, por exemplo, quando se aponta uma lanterna de celular para o sensor LDR.
+
+```
+// Função responsável por calibrar o valor máximo do LDR
+void calibrate_ldrMax()
+{   
+  // O Loop abaixo é utilizado para encontrar o valor maximo do LDR ao
+  // se apontar, por exemplo, a lanterna do celular para o sensor)       
+  while (true)
+  {
+    // Leitura de valor do sensor LDR
+    int value = analogRead(ldrPin); 
+    Serial.printf("LDR sensor value: %d\n", value);
+    delay(500);
+  }
+}
+```
+
+Após o valor máximo ser encontrado, basta atribuir seu valor a variável ldrMax e deve-se também comentar a função `calibrate_ldrMax()`, pois não será mais necessária no ambiente em questão.
 
 # 3. Teste do firmware em laboratório
 
