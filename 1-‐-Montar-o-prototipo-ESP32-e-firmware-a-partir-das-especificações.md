@@ -17,9 +17,15 @@ A primeira etapa realizada foi a montagem do prótótipo. Com base no conhecimen
 
 Os pinos de Entrada e Saída (E/S) escolhidos para controle do LED e leitura do sensor LDR foram os pinos GPIO32 e GPIO33, respectivamente. A escolha dos mesmos foi feita durante a montagem do circuito e verificação se atendiam aos requisitos de E/S digital e analógica. As próximas figuras apresentam um esquema gráfico do circuito montado e uma foto real do protótipo montado em bancada.
 
+
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/71f817e8-aad7-43eb-bc61-8b917b495995" alt="Circuito." align="center" width=400 /> 
+<img src="https://github.com/user-attachments/assets/02eda101-d05d-4356-8674-c820391a6558" alt="Prototipo." align="center" width=520 /> 
+</td></tr></table>
+
 Após a montagem do circuito, a alimentação do protótipo foi feita por meio de um cabo USB, conectado na ESP32 e no notebook de teste.
 
-# Reconhecimento da ESP32 pelo SO linux
+# Reconhecimento da ESP32 pelo SO Linux
 
 Após a conclusão da montagem do circuito, foi verificado se o dispositivo ESP32 estava sendo reconhecido pela interface USB do Linux, por meio do seguinte comando no terminal linux:
 
@@ -28,7 +34,7 @@ Após a conclusão da montagem do circuito, foi verificado se o dispositivo ESP3
 $ ls /dev/tty*
 ```
 
-Entretanto, o SO do nosso notebook de teste não reconheceu a placa ESP32, logo a equipe percebeu que precisavamos habilitar o respectivo driver para que a ESP32 pudesse ser reconhecida. Isto foi feito por meio dos comandos a seguir
+Entretanto, o SO do nosso notebook de teste não reconheceu a placa ESP32, logo a equipe percebeu que precisava habilitar o respectivo driver para que a ESP32 pudesse ser reconhecida. Isto foi feito por meio dos comandos a seguir:
 
 ```bash
 // habilita o drive linux da conversor serial/USB da ESP32 (cp210x)
@@ -47,7 +53,7 @@ Após a configuração do setup inicial para programação do firmware, ou seja,
 
 ## 2.1 Configuração Inicial
 
-Primeiramenta, foram atribuidos valores as variáveis correspondens aos pinos, leds e sensores, conforme o trecho do código abaixo. Os valores dos pinos foram atribuidos de acordo com os escolhidos durante a montagem do circuito (GPIO32 e 33). Para os valores iniciais das variáveis `ledValue` e `ldrValue`, foram utilizados os valores indicados no enunciado. Para a variável `ldrMax`, foi atribuído um valor máximo após procedimento de calibração, que será descrito mais a frente nesta seção.
+Primeiramenta, foram atribuidos valores as variáveis correspondens aos pinos, leds e sensores, conforme o trecho do código abaixo. Os valores dos pinos foram atribuidos de acordo com os pinos escolhidos durante a montagem do circuito (GPIO32 e 33). Para os valores iniciais das variáveis `ledValue` e `ldrValue`, foram utilizados os valores indicados no enunciado. Para a variável `ldrMax`, foi atribuído um valor máximo após procedimento de calibração, que será descrito mais a frente nesta seção.
 
 ```C
 // Definação de variáveis
@@ -79,7 +85,7 @@ void setup() {
 }
 ```
 
-Foram adicionados os comandos `analogWrite(ledPin, 10)`, responsável por iniciar a luminosidade do LED com o valor 10; e a função `calibrate_ldrMax()`, que quando descomentada é responsável por executar o procedimento de calibração.
+Foram adicionados os comandos `analogWrite(ledPin, 10)`, responsável por iniciar a luminosidade do LED com o valor 10; e a função `calibrate_ldrMax()`, que quando descomentada é responsável por executar o procedimento de calibração da variável `ldrMax`.
 
 ## 2.2 Programação de Loop principal
 
@@ -100,7 +106,7 @@ void loop() {
 
 A função de loop() será executada indefinidamente pelo ESP32, logo estará sempre a espera de comandos seriais.
 
-## 2.3 Programação de função `processCommand()`
+## 2.3 Programação da função `processCommand()`
 
 Após a programação do loop principal, foi realizada a programação da função `processCommand`. Ela é responsável por receber um comando serial e verificar se o mesmo é igual (ou não) aos comandos do enunciado, ou seja, `SET_LED`, `GET_LED`, `GET_LDR`. Caso os comandos sejam válidos, as funções `ledUpdate`, `ldrGetValue()`, `ldrGetValue()`, são disparadas e é realizado um envio de resposta de acordo com o comando recebido, respectivamente. Do contrário, a resposta enviada pela placa ESP32 será `ERR Unknown command`.
 
@@ -147,9 +153,9 @@ void processCommand(String command)
 }
 ```
 
-## 2.4 Programação de função `ledUpdate()` `ldrGetValue()`
+## 2.4 Programação das funções `ledUpdate()` e `ldrGetValue()`
 
-Na sequência da programação da função `processCommand()`, foram programadas as funções `ledUpdate()` e `ldrGetValue()`. A função `ledUpdate()` é responsável por atualizar o valor do LED por meio do inteiro 'X' recebido pelo comando `SET_LED X`. Para isto, primeiramente deve-se fazer uma normalização dos valores de 0-100 para 0-255, conforme descrito no enunciado da atividade. Esta normalização foi realizada utilizando a função built-in `map()` do Arduino. Em seguida, o valor normalizado foi escrito no pino que o led está conectado, modificando sua intensidade. O código abaixo apresenta a função `ledUpdate()`.
+Na sequência da programação da função `processCommand()`, foram programadas as funções `ledUpdate()` e `ldrGetValue()`. A função `ledUpdate()` é responsável por atualizar o valor do LED por meio do inteiro 'X' recebido pelo comando `SET_LED X`. Para isto, primeiramente deve-se fazer uma normalização dos valores de 0-100 para 0-255, conforme descrito no enunciado da atividade. Esta normalização foi realizada utilizando a função built-in `map()` do Arduino. Em seguida, o valor normalizado foi escrito no pino que o LED está conectado, modificando sua intensidade. O código abaixo apresenta a função `ledUpdate()`.
 
 ```C
 // Função para atualizar o valor do LED
