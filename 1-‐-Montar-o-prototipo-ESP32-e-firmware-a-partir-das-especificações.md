@@ -17,9 +17,9 @@ A primeira etapa realizada foi a montagem do prótótipo. Com base no conhecimen
 
 Os pinos de Entrada e Saída (E/S) escolhidos para controle do LED e leitura do sensor LDR foram os pinos GPIO32 e GPIO33, respectivamente. A escolha dos mesmos foi feita durante a montagem do circuito e verificação se atendiam aos requisitos de E/S digital e analógica. As próximas figuras apresentam um esquema gráfico do circuito montado e uma foto real do protótipo montado em bancada.
 
-
 <table align="center"><tr><td align="center" width="9999">
-<img src="https://github.com/user-attachments/assets/71f817e8-aad7-43eb-bc61-8b917b495995" alt="Circuito." align="center" width=400 /> 
+<img src="https://github.com/user-attachments/assets/71f817e8-aad7-43eb-bc61-8b917b495995" alt="Circuito." align="center" width=500 /> 
+<br><br>
 <img src="https://github.com/user-attachments/assets/02eda101-d05d-4356-8674-c820391a6558" alt="Prototipo." align="center" width=520 /> 
 </td></tr></table>
 
@@ -207,8 +207,25 @@ Após o valor máximo ser encontrado, basta atribuir seu valor a variável ldrMa
 
 # 3. Teste do firmware em laboratório
 
-## 3.1 Gravação de Firmware
+Por fim, a última etapa da atividade foi gravar o firmware desenvolvido no protótipo e verificar se seu funcionamento estava de acordo com as regras do enunciado. Foi realizada a gravação de firmware e as seções a seguir atestam o bom funcionamento em todos os comandos do enunciado.
 
-Descrever possiveis duvidas e soluções da atividade
-Enumere os alunos responsáveis por essa task e as principais contribuições de cada um (contribuição pode ser codigo escrito, ideias, sugestões ou qualquer coisa que contribuiu para a realização da task)
-Talvez seja necessário segurar por 5 segundos o botão IO0 no momento do carregamento do firmware (durante a mensagem Connecting........................ do Arduino IDE)
+# 3.1 Teste do comando SET_LED
+
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/30c1ae55-92d7-4553-aa3e-4f0b03e3c1c8" alt="SET_LED_500." align="center" width=500 />
+<br><br>
+<img src="https://github.com/user-attachments/assets/c082af58-0b25-4512-8ff6-94addf150fe6" alt="SET_LED_50." align="center" width=500 /> 
+</td></tr></table>
+
+# 3.2 Teste do comando GET_LED
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/c4c6e223-6298-4d5c-ab6f-f09b9a1d4cc5" alt="GET_LED." align="center" width=500 /> 
+</td></tr></table>
+
+# 3.3 Teste do comando GET_LDR
+
+<table align="center"><tr><td align="center" width="9999">
+<img src="https://github.com/user-attachments/assets/c2baac69-5ce4-4719-8b00-34055359f473" alt=GET_LDR align="center" width=500/>
+<br><br>
+</td></tr></table>
+
