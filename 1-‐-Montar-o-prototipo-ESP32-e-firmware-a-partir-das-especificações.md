@@ -1,6 +1,12 @@
-[to do] intro
+Este relatório tem como objetivo descrever em detalhes as etapas necessárias para a realização da tarefa ***1 - Montar o prototipo ESP32 e firmware a partir das especificações***. Os membros da equipe 3 que trabalharam nessas atividades e suas respectivas funcões foram:
+
+- Lahis Almeida: Montagem de protótipo e programação do firmware
+- Mateus Pantoja: Montagem de protótipo, programação do firmware e revisões de código
+
+As seções a seguir apresentam como o protótipo foi montado, programação do firmware na placa ESP32 e a documentação dos testes realizados em laboratório:
 
 # 1. Montagem do protótipo
+
 Descrever o esquema de montagem indicando os pinos usados e fotos da montagem e interação com o monitor serial
 Descrever possiveis duvidas e soluções da atividade
 
