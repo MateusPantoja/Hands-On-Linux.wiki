@@ -7,11 +7,16 @@ As seções a seguir apresentam como o protótipo foi montado, programação do 
 
 # 1 - Montagem do protótipo
 
-Conecte o pino 1 (à esquerda) do sensor a +3.3V
+Conecte o pino 1 (à esquerda) do sensor a +3.3V 
+
 Conecte o pino 2 do sensor ao seu DHTPIN
+
 Conecte o pino 3 (à direita) do sensor ao GROUND (se o seu sensor tiver 3 pinos)
+
 Conecte o pino 4 (à direita) do sensor ao TERRA e deixe o pino 3 VAZIO (se seu sensor tiver 4 pinos)
+
 Conecte um resistor de 10K do pino 2 (dados) ao pino 1 (potência) do sensor
+
 
 # 2 - Adição dos Comandos DHT
 
