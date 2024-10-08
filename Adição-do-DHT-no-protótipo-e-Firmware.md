@@ -20,7 +20,5 @@ Conecte um resistor de 10K do pino 2 (dados) ao pino 1 (potência) do sensor
 
 # 2 - Adição dos Comandos DHT
 
-Foi realizada a programação da função `processCommand`. Ela é responsável por receber um comando serial e verificar se o mesmo é igual (ou não) aos comandos do enunciado, ou seja, `SET_LED`, `GET_LED`, `GET_LDR`. Caso os comandos sejam válidos, as funções `ledUpdate`, `ldrGetValue()`, `ldrGetValue()`, são disparadas e é realizado um envio de resposta de acordo com o comando recebido, respectivamente. Do contrário, a resposta enviada pela placa ESP32 será `ERR Unknown command`.
-
-Foi adicionado na função `processCommand`, os comandos `GET_TEMP`, `GET_HUMI` para adquirir os dados do sensor de DHT 11. Caso seja chamado os comandos foi adicionado os comandos `tempGetValue()` e `humiGetValue()` são responsável pela aquisição dos dados.
+Foi adicionado na função `processCommand`, os comandos `GET_TEMP`, `GET_HUM` para adquirir os dados do sensor de DHT 11. Caso seja chamado os comandos foi adicionado os comandos `tempGetValue()` e `humiGetValue()` são responsável pela aquisição dos dados.
 
