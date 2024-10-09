@@ -17,8 +17,9 @@ A primeira etapa realizada foi a montagem do prótótipo. Com base no conhecimen
 
 Os pinos de Entrada e Saída (E/S) escolhidos para controle do LED e leitura do sensor LDR foram os pinos GPIO32 e GPIO33, respectivamente. A escolha dos mesmos foi feita durante a montagem do circuito e verificação se atendiam aos requisitos de E/S digital e analógica. As próximas figuras apresentam um esquema gráfico do circuito montado e uma foto real do protótipo montado em bancada.
 
+
 <table align="center"><tr><td align="center" width="9999">
-<img src="https://github.com/user-attachments/assets/71f817e8-aad7-43eb-bc61-8b917b495995" alt="Circuito." align="center" width=500 /> 
+<img src="https://github.com/user-attachments/assets/f707b6ca-bcb0-4ee9-938f-09cd3c6a31f0" alt="Circuito." align="center" width=500 /> 
 <br><br>
 <img src="https://github.com/user-attachments/assets/02eda101-d05d-4356-8674-c820391a6558" alt="Prototipo." align="center" width=520 /> 
 </td></tr></table>
@@ -53,7 +54,7 @@ Após a configuração do setup inicial para programação do firmware, ou seja,
 
 ## 2.1 Configuração Inicial
 
-Primeiramenta, foram atribuidos valores as variáveis correspondens aos pinos, leds e sensores, conforme o trecho do código abaixo. Os valores dos pinos foram atribuidos de acordo com os pinos escolhidos durante a montagem do circuito (GPIO32 e 33). Para os valores iniciais das variáveis `ledValue` e `ldrValue`, foram utilizados os valores indicados no enunciado. Para a variável `ldrMax`, foi atribuído um valor máximo após procedimento de calibração, que será descrito mais a frente nesta seção.
+Primeiramenta, foram atribuidos valores as variáveis correspondens aos pinos, leds e sensores, conforme o trecho do código abaixo. Os valores dos pinos foram atribuidos de acordo com os pinos escolhidos durante a montagem do circuito (GPIO26 e 27). Para os valores iniciais das variáveis `ledValue` e `ldrValue`, foram utilizados os valores indicados no enunciado. Para a variável `ldrMax`, foi atribuído um valor máximo após procedimento de calibração, que será descrito mais a frente nesta seção.
 
 ```C
 // Definação de variáveis
